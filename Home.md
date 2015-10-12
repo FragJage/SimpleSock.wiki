@@ -22,29 +22,6 @@ Unit tests passed successfully on :
 * Linux FunPlug on NAS DNS-320 (CPU ARM) 
 (Compilation directives define LINUX or WIN only necessary for colours in unit tests)
 
-## Example
-`
-#include <iostream>
-#include "SimpleSock.h"
-using namespace std;
-int main()
-{
-    string buffer;
-    SimpleSockUDP sockUDPemetteur;
-    SimpleSockUDP sockUDPrecepteur;
-    sockUDPemetteur.Open(4639, "127.0.0.1");
-    sockUDPrecepteur.Listen(4639, "127.0.0.1");
-    sockUDPrecepteur.Blocking(false);
-    cout << "Emit : TOTO-test" << endl;
-    sockUDPemetteur.Send("TOTO-test");
-    sockUDPrecepteur.Recv(buffer);
-    cout << "Receive : " << buffer << endl;
-    sockUDPrecepteur.Close();
-    sockUDPemetteur.Close();
-    return 0;
-}
-`
-
 ## What's New in version 1.1
 Add security audit of source code
 
